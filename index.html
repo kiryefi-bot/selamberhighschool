@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --primary: #0f355e;
+      --accent: #eab308;
+      --danger: #b91c1c;
+      --ok: #15803d;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Ethiopic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), #081e36);
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1rem; }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .btn-lang { background: rgba(255,255,255,0.16); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-edit { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+
+    /* LOGIN PAGE */
+    .login-wrap {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at top left, #dbeafe, #eef2f7 55%, #fef9c3);
+    }
+    .login-shell {
+      width: 100%;
+      max-width: 880px;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--card);
+      border: 1px solid rgba(15, 53, 94, 0.12);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 53, 94, 0.16);
+    }
+    @media (min-width: 760px) {
+      .login-shell { grid-template-columns: 1.05fr 1fr; }
+    }
+    .login-hero {
+      background: linear-gradient(155deg, #0b2545 0%, #123c69 65%, #1d5b96 100%);
+      color: #fff;
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .school-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(234, 179, 8, 0.18);
+      border: 1px solid rgba(234, 179, 8, 0.55);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #facc15;
+      margin-bottom: 1.25rem;
+    }
+    .login-hero h2 { font-size: 1.4rem; line-height: 1.35; margin-bottom: 0.65rem; }
+    .login-hero p { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.6; }
+    .login-points { margin-top: 1.4rem; display: grid; gap: 0.5rem; font-size: 0.85rem; }
+    .login-form-side { padding: 2.25rem 2rem; display: flex; flex-direction: column; justify-content: center; }
+    .login-form-side h1 { font-size: 1.3rem; color: var(--primary); margin-bottom: 0.3rem; }
+    .login-form-side .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.3rem; }
+    .field { margin-bottom: 1rem; }
+    .field input { padding: 0.72rem 0.85rem; border-radius: 10px; border: 1.5px solid #cbd5e1; }
+    .pass-wrap { position: relative; }
+    .pass-wrap input { padding-right: 4rem; }
+    .toggle-pass {
+      position: absolute;
+      right: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-submit {
+      width: 100%;
+      padding: 0.78rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #0f355e, #1d5b96);
+      color: #fff;
+    }
+    .login-foot { margin-top: 1.1rem; font-size: 0.78rem; color: var(--muted); text-align: center; }
+
+    /* DATABASE SCREEN */
+    .app-wrap { display: none; max-width: 1580px; margin: 1.25rem auto; padding: 0 1rem; }
+    .school-banner {
+      background: linear-gradient(135deg, #0f355e, #1d5b96);
+      color: #fff;
+      border-radius: 16px;
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .school-banner h1 { font-size: 1.3rem; line-height: 1.3; }
+    .school-banner p { font-size: 0.88rem; color: rgba(255,255,255,0.88); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+    .stat .num { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+    .stat .lbl { font-size: 0.82rem; color: var(--muted); }
+
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 1rem; }
+    .panel h2 { font-size: 1.05rem; color: var(--primary); margin-bottom: 0.85rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.22rem; }
+    input, select {
+      width: 100%;
+      padding: 0.54rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    input:disabled { background: #f1f5f9; color: #94a3b8; }
+    .preview-bar {
+      margin-top: 0.8rem;
+      padding: 0.7rem 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .toolbar-left, .toolbar-right { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 0.48rem; text-align: left; }
+    th { background: #f1f5f9; color: var(--primary); white-space: nowrap; }
+    .badge { display: inline-block; padding: 0.18rem 0.48rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .pass { background: #dcfce7; color: #166534; }
+    .fail { background: #fee2e2; color: #991b1b; }
+    .stream-nat { background: #e0f2fe; color: #0369a1; }
+    .stream-soc { background: #fef3c7; color: #92400e; }
+    .msg { margin-top: 0.65rem; font-size: 0.88rem; font-weight: 600; color: var(--ok); }
+    .err { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="brandText">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School</div>
+    <div style="display:flex;gap:0.5rem;align-items:center;">
+      <button class="btn btn-lang" onclick="toggleLang()" id="langBtn">English</button>
+      <button class="btn btn-accent" onclick="logout()" id="logoutBtn" style="display:none;">ውጣ</button>
+    </div>
+  </header>
+
+  <!-- LOGIN PAGE -->
+  <section class="login-wrap" id="loginScreen">
+    <div class="login-shell">
+      <div class="login-hero">
+        <div>
+          <div class="school-badge">SHS</div>
+          <h2 id="heroSchoolTitle">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት</h2>
+          <p id="heroSchoolSub">Selamber High School — Natural Science & Social Science Merit Database.</p>
+          <div class="login-points">
+            <div id="pt1">✓ Natural Science Merit (10 Subjects / 1000)</div>
+            <div id="pt2">✓ Social Science Merit (8 Subjects / 800)</div>
+            <div id="pt3">✓ CSV Export & JSON Backup/Restore</div>
+          </div>
+        </div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.7);margin-top:1.75rem;" id="heroFoot">
+          ለርዕሰ መምህር ብቻ የተፈቀደ መግቢያ
+        </div>
+      </div>
+
+      <div class="login-form-side">
+        <h1 id="loginTitle">እንኳን ደህና መጡ</h1>
+        <p class="sub" id="loginSub">ወደ Database ለመግባት መረጃዎን ያስገቡ።</p>
+        <form onsubmit="handleLogin(event)">
+          <div class="field">
+            <label for="userInput" id="lblUser">የተጠቃሚ ስም (Username)</label>
+            <input id="userInput" required placeholder="principal" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="passInput" id="lblPass">የይለፍ ቃል (Password)</label>
+            <div class="pass-wrap">
+              <input id="passInput" type="password" required placeholder="••••••••" autocomplete="current-password" />
+              <button type="button" class="toggle-pass" onclick="togglePassVisibility(this)">Show</button>
+            </div>
+          </div>
+          <button class="btn login-submit" type="submit" id="btnLogin">ወደ Database ግባ</button>
+          <div class="msg err" id="loginErr"></div>
+        </form>
+        <div class="login-foot">© 2026 ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት (Selamber High School)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATABASE SCREEN -->
+  <main class="app-wrap" id="dbScreen">
+    <section class="school-banner">
+      <h1 id="bannerTitle">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት — Selamber High School</h1>
+      <p id="bannerSub">Natural Science (10 Subjects) & Social Science (8 Subjects) — Separate Merit Ranking</p>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Total Students</div></div>
+      <div class="stat"><div class="num" id="statNat">0</div><div class="lbl">Natural Science</div></div>
+      <div class="stat"><div class="num" id="statSoc">0</div><div class="lbl">Social Science</div></div>
+      <div class="stat"><div class="num" id="statAvg">0%</div><div class="lbl">Average Score</div></div>
+    </div>
+
+    <section class="panel">
+      <h2>አዲስ ተማሪ እና ውጤት አክል / Add Student</h2>
+      <form onsubmit="saveStudent(event)" oninput="updatePreview()">
+        <input type="hidden" id="editIndex" value="-1" />
+        <div class="grid" id="formGrid">
+          <div><label for="stId">ID / Roll No.</label><input id="stId" required placeholder="SHS-2026-001" /></div>
+          <div><label for="stName">ሙሉ ስም / Name</label><input id="stName" required placeholder="ዳዊት በቀለ" /></div>
+          <div>
+            <label for="stGrade">ክፍል / Grade</label>
+            <select id="stGrade">
+              <option value="Grade 11">Grade 11</option>
+              <option value="Grade 12">Grade 12</option>
+            </select>
+          </div>
+          <div>
+            <label for="stStream">Stream</label>
+            <select id="stStream" onchange="syncStreamInputs(); updatePreview();">
+              <option value="Natural Science">Natural Science (10)</option>
+              <option value="Social Science">Social Science (8)</option>
+            </select>
+          </div>
+          <div><label for="stPhone">የወላጅ ስልክ</label><input id="stPhone" required placeholder="+251 9..." /></div>
+        </div>
+
+        <div class="preview-bar">
+          <span id="prevStream">Stream: Natural Science</span>
+          <span id="prevTotal">Total: 0.0 / 1000</span>
+          <span id="prevAvg">Avg: 0.0%</span>
+        </div>
+
+        <div style="margin-top:0.85rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit" id="btnAdd">ወደ Database አስቀምጥ</button>
+          <button class="btn btn-outline" type="button" id="btnCancel" style="display:none;" onclick="cancelEdit()">ሰርዝ</button>
+        </div>
+        <div class="msg" id="dbMsg"></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>የተማሪዎች Database (Separate Stream Merit)</h2>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input id="searchBox" oninput="renderDB()" placeholder="በስም ወይም በID ፈልግ..." style="max-width:240px;" />
+          <select id="streamFilter" onchange="renderDB()" style="max-width:210px;">
+            <option value="ALL">All Streams (Merged View)</option>
+            <option value="Natural Science">Natural Science Merit Only</option>
+            <option value="Social Science">Social Science Merit Only</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
+          <button class="btn btn-outline" onclick="exportJSON()">Backup JSON</button>
+          <label class="btn btn-outline" style="margin:0;cursor:pointer;">
+            Restore JSON
+            <input type="file" accept=".json" onchange="importJSON(event)" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr id="tableHeadRow"></tr></thead>
+          <tbody id="dbBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DB_KEY = "selamber_student_db_streams_v1";
+    const AUTH_USER = "principal";
+    // Demo client-side credentials; use backend auth for production
+    const AUTH_PASS = "Selamber@2026";
+
+    const ALL_SUBJECTS = [
+      { key: "maths", label: "Maths" },
+      { key: "english", label: "English" },
+      { key: "physics", label: "Physics" },
+      { key: "chemistry", label: "Chemistry" },
+      { key: "biology", label: "Biology" },
+      { key: "history", label: "History" },
+      { key: "geography", label: "Geography" },
+      { key: "economics", label: "Economics" },
+      { key: "ict", label: "ICT" },
+      { key: "agriculture", label: "Agriculture" },
+      { key: "it_maintenance", label: "IT Maintenance" },
+      { key: "marketing", label: "Marketing" },
+      { key: "gamotho", label: "Gamotho" },
+      { key: "health", label: "Health" }
+    ];
+
+    const STREAM_SUBJECTS = {
+      "Natural Science": [
+        "maths", "physics", "chemistry", "biology", "english",
+        "ict", "agriculture", "it_maintenance", "health", "gamotho"
+      ],
+      "Social Science": [
+        "maths", "english", "geography", "economics",
+        "history", "marketing", "ict", "gamotho"
+      ]
+    };
+
+    let lang = "am";
+
+    function initUI() {
+      const formGrid = document.getElementById("formGrid");
+      const subjectHtml = ALL_SUBJECTS.map(s => `
+        <div>
+          <label for="s_${s.key}">${s.label} (0–100)</label>
+          <input id="s_${s.key}" type="number" min="0" max="100" step="0.1" required value="0" />
+        </div>
+      `).join("");
+      formGrid.insertAdjacentHTML("beforeend", subjectHtml);
+
+      const head = document.getElementById("tableHeadRow");
+      head.innerHTML = [
+        "Stream Merit", "ID", "Name", "Grade", "Stream",
+        ...ALL_SUBJECTS.map(s => s.label),
+        "Total", "Avg %", "Status", "Actions"
+      ].map(h => `<th>${h}</th>`).join("");
+
+      syncStreamInputs();
+    }
+
+    function syncStreamInputs() {
+      const stream = document.getElementById("stStream").value;
+      const active = new Set(STREAM_SUBJECTS[stream] || []);
+      ALL_SUBJECTS.forEach(s => {
+        const el = document.getElementById("s_" + s.key);
+        const enabled = active.has(s.key);
+        el.disabled = !enabled;
+        if (!enabled) el.value = 0;
+      });
+    }
+
+    function toggleLang() {
+      lang = lang === "am" ? "en" : "am";
+      document.getElementById("langBtn").textContent = lang === "am" ? "English" : "አማርኛ";
+      document.getElementById("logoutBtn").textContent = lang === "am" ? "ውጣ" : "Sign Out";
+    }
+
+    function togglePassVisibility(btn) {
+      const input = document.getElementById("passInput");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+    }
+
+    function clampScore(v) {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0;
+    }
+
+    function readScoresFromForm(stream) {
+      const active = new Set(STREAM_SUBJECTS[stream] || []);
+      const scores = {};
+      ALL_SUBJECTS.forEach(s => {
+        scores[s.key] = active.has(s.key) ? clampScore(document.getElementById("s_" + s.key).value) : 0;
+      });
+      return scores;
+    }
+
+    function calcSummary(stream, scores) {
+      const keys = STREAM_SUBJECTS[stream] || STREAM_SUBJECTS["Natural Science"];
+      const total = keys.reduce((sum, k) => sum + clampScore(scores?.[k]), 0);
+      const maxTotal = keys.length * 100;
+      const avg = total / keys.length;
+      return { total, maxTotal, avg };
+    }
+
+    function updatePreview() {
+      const stream = document.getElementById("stStream").value;
+      const { total, maxTotal, avg } = calcSummary(stream, readScoresFromForm(stream));
+      document.getElementById("prevStream").textContent = `Stream: ${stream}`;
+      document.getElementById("prevTotal").textContent = `Total: ${total.toFixed(1)} / ${maxTotal}`;
+      document.getElementById("prevAvg").textContent = `Avg: ${avg.toFixed(1)}%`;
+    }
+
+    function loadDB() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(DB_KEY) || "[]");
+        return Array.isArray(raw) ? raw.filter(r => r.stream === "Natural Science" || r.stream === "Social Science") : [];
+      } catch { return []; }
+    }
+
+    function saveDB(rows) {
+      localStorage.setItem(DB_KEY, JSON.stringify(rows));
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById("userInput").value.trim();
+      const p = document.getElementById("passInput").value;
+      if (u === AUTH_USER && p === AUTH_PASS) {
+        sessionStorage.setItem("selamber_auth", "1");
+        showApp();
+      } else {
+        document.getElementById("loginErr").textContent = "Invalid username or password.";
+      }
+    }
+
+    function showApp() {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("dbScreen").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "inline-block";
+      updatePreview();
+      renderDB();
+    }
+
+    function logout() {
+      sessionStorage.removeItem("selamber_auth");
+      document.getElementById("dbScreen").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("passInput").value = "";
+    }
+
+    function saveStudent(e) {
+      e.preventDefault();
+      const rows = loadDB();
+      const editIdx = Number(document.getElementById("editIndex").value);
+      const id = document.getElementById("stId").value.trim();
+      const stream = document.getElementById("stStream").value;
+      const msg = document.getElementById("dbMsg");
+
+      if (rows.some((r, i) => i !== editIdx && r.id.toLowerCase() === id.toLowerCase())) {
+        msg.className = "msg err";
+        msg.textContent = "This ID already exists.";
+        return;
+      }
+
+      const record = {
+        id,
+        name: document.getElementById("stName").value.trim(),
+        grade: document.getElementById("stGrade").value,
+        stream,
+        phone: document.getElementById("stPhone").value.trim(),
+        scores: readScoresFromForm(stream)
+      };
+
+      if (editIdx >= 0) rows[editIdx] = record;
+      else rows.push(record);
+
+      saveDB(rows);
+      cancelEdit();
+      msg.className = "msg";
+      msg.textContent = "Record saved.";
+      renderDB();
+    }
+
+    function editStudent(id) {
+      const rows = loadDB();
+      const idx = rows.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      const r = rows[idx];
+      document.getElementById("editIndex").value = idx;
+      document.getElementById("stId").value = r.id;
+      document.getElementById("stName").value = r.name;
+      document.getElementById("stGrade").value = r.grade;
+      document.getElementById("stStream").value = r.stream;
+      document.getElementById("stPhone").value = r.phone;
+      syncStreamInputs();
+      ALL_SUBJECTS.forEach(s => {
+        document.getElementById("s_" + s.key).value = r.scores?.[s.key] ?? 0;
+      });
+      document.getElementById("btnAdd").textContent = "Update Record";
+      document.getElementById("btnCancel").style.display = "inline-block";
+      updatePreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cancelEdit() {
+      document.getElementById("editIndex").value = "-1";
+      document.getElementById("stId").value = "";
+      document.getElementById("stName").value = "";
+      document.getElementById("stGrade").value = "Grade 11";
+      document.getElementById("stStream").value = "Natural Science";
+      document.getElementById("stPhone").value = "";
+      syncStreamInputs();
+      ALL_SUBJECTS.forEach(s => { document.getElementById("s_" + s.key).value = 0; });
+      document.getElementById("btnAdd").textContent = "ወደ Database አስቀምጥ";
+      document.getElementById("btnCancel").style.display = "none";
+      updatePreview();
+    }
+
+    function deleteStudent(id) {
+      saveDB(loadDB().filter(r => r.id !== id));
+      renderDB();
+    }
+
+    function computeStreamMerits(rows) {
+      const meritMap = new Map();
+      ["Natural Science", "Social Science"].forEach(stream => {
+        const group = rows
+          .filter(r => r.stream === stream)
+          .sort((a, b) => calcSummary(stream, b.scores).avg - calcSummary(stream, a.scores).avg);
+        group.forEach((r, idx) => {
+          meritMap.set(r.id, { rank: idx + 1, count: group.length, tag: stream === "Natural Science" ? "Nat" : "Soc" });
+        });
+      });
+      return meritMap;
+    }
+
+    function renderDB() {
+      const rows = loadDB();
+      const natCount = rows.filter(r => r.stream === "Natural Science").length;
+      const socCount = rows.filter(r => r.stream === "Social Science").length;
+      const avgs = rows.map(r => calcSummary(r.stream, r.scores).avg);
+      const classAvg = rows.length ? (avgs.reduce((a, b) => a + b, 0) / rows.length).toFixed(1) : "0";
+
+      document.getElementById("statTotal").textContent = rows.length;
+      document.getElementById("statNat").textContent = natCount;
+      document.getElementById("statSoc").textContent = socCount;
+      document.getElementById("statAvg").textContent = `${classAvg}%`;
+
+      const meritMap = computeStreamMerits(rows);
+      const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+      const sf = document.getElementById("streamFilter").value;
+
+      const filtered = rows
+        .filter(r => {
+          const matchStream = sf === "ALL" || r.stream === sf;
+          const matchQ = !q || r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q);
+          return matchStream && matchQ;
+        })
+        .sort((a, b) => {
+          if (sf === "ALL") {
+            const rankA = meritMap.get(a.id)?.rank ?? 9999;
+            const rankB = meritMap.get(b.id)?.rank ?? 9999;
+            return rankA - rankB || a.stream.localeCompare(b.stream);
+          }
+          return calcSummary(sf, b.scores).avg - calcSummary(sf, a.scores).avg;
+        });
+
+      const body = document.getElementById("dbBody");
+      body.innerHTML = filtered.map(r => {
+        const sc = r.scores || {};
+        const active = new Set(STREAM_SUBJECTS[r.stream] || []);
+        const { total, maxTotal, avg } = calcSummary(r.stream, sc);
+        const m = meritMap.get(r.id) || { rank: "-", count: "-", tag: "" };
+        const isPass = avg >= 50;
+        const cells = ALL_SUBJECTS.map(s => active.has(s.key) ? `<td>${clampScore(sc[s.key])}</td>` : `<td>—</td>`).join("");
+        const streamCls = r.stream === "Natural Science" ? "stream-nat" : "stream-soc";
+        return `
+          <tr>
+            <td><strong>${m.tag} #${m.rank}</strong> <span style="color:#64748b;">/${m.count}</span></td>
+            <td>${escapeHtml(r.id)}</td>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.grade)}</td>
+            <td><span class="badge ${streamCls}">${escapeHtml(r.stream)}</span></td>
+            ${cells}
+            <td><strong>${total.toFixed(1)}</strong> / ${maxTotal}</td>
+            <td><strong>${avg.toFixed(1)}%</strong></td>
+            <td><span class="badge ${isPass ? "pass" : "fail"}">${isPass ? "Pass" : "Fail"}</span></td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-edit" onclick="editStudent('${escapeJs(r.id)}')">Edit</button>
+              <button class="btn btn-danger" onclick="deleteStudent('${escapeJs(r.id)}')">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="${ALL_SUBJECTS.length + 9}">No records found.</td></tr>`;
+    }
+
+    function exportCSV() {
+      const rows = loadDB();
+      const meritMap = computeStreamMerits(rows);
+      const header = ["Stream Merit", "ID", "Name", "Grade", "Stream", ...ALL_SUBJECTS.map(s => s.label), "Total", "Max", "Avg", "Status"];
+      const lines = rows.map(r => {
+        const sc = r.scores || {};
+        const active = new Set(STREAM_SUBJECTS[r.stream] || []);
+        const { total, maxTotal, avg } = calcSummary(r.stream, sc);
+        const m = meritMap.get(r.id);
+        return [
+          m ? `${m.tag} #${m.rank}` : "",
+          r.id, r.name, r.grade, r.stream,
+          ...ALL_SUBJECTS.map(s => active.has(s.key) ? clampScore(sc[s.key]) : ""),
+          total.toFixed(1), maxTotal, avg.toFixed(1), avg >= 50 ? "Pass" : "Fail"
+        ].map(v => `"${String(v).replaceAll('"', '""')}"`).join(",");
+      });
+      downloadFile("selamber_streams_merit.csv", [header.join(","), ...lines].join("\n"), "text/csv;charset=utf-8;");
+    }
+
+    function exportJSON() {
+      downloadFile("selamber_streams_backup.json", JSON.stringify(loadDB(), null, 2), "application/json");
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error();
+          saveDB(parsed.filter(r => r.stream === "Natural Science" || r.stream === "Social Science"));
+          renderDB();
+        } catch {
+          alert("Invalid JSON backup file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function escapeJs(s) {
+      return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    initUI();
+    if (sessionStorage.getItem("selamber_auth") === "1") showApp();
+  </script>
+</body>
+</html>
