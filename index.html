@@ -1,14 +1,16 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="am">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School (11–12)</title>
+  <title>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School (9–10 & 11–12)</title>
   <style>
     :root {
       --bg: #eef2f7;
       --card: #ffffff;
       --primary: #0f355e;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
       --accent: #eab308;
       --danger: #b91c1c;
       --ok: #15803d;
@@ -63,8 +65,8 @@
       width: 100%;
       max-width: 420px;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-top: 5px solid #0f766e;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--teal);
       border-radius: 18px;
       padding: 2.1rem 1.85rem;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
@@ -80,33 +82,33 @@
       height: 52px;
       margin: 0 auto 0.7rem;
       border-radius: 14px;
-      background: #0f766e;
+      background: var(--teal);
       color: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: 1.1rem;
     }
-    .login-brand h1 { font-size: 1.2rem; color: #0f172a; line-height: 1.35; }
-    .login-brand .en-name { font-size: 0.92rem; color: #0f766e; font-weight: 700; margin-top: 0.15rem; }
+    .login-brand h1 { font-size: 1.2rem; color: var(--text); line-height: 1.35; }
+    .login-brand .en-name { font-size: 0.92rem; color: var(--teal); font-weight: 700; margin-top: 0.15rem; }
     .login-heading { text-align: center; margin-bottom: 1.15rem; }
-    .login-heading h2 { font-size: 1.05rem; color: #0f172a; }
+    .login-heading h2 { font-size: 1.05rem; color: var(--text); }
     .login-heading span { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
     .field { margin-bottom: 0.9rem; }
     .field input {
       padding: 0.72rem 0.85rem;
       border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid var(--border);
       background: #f8fafc;
     }
     .field input:focus {
       outline: none;
       background: #fff;
-      border-color: #0f766e;
+      border-color: var(--teal);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
     }
     .pass-wrap { position: relative; }
-    .pass-wrap input { padding-right: 6.2rem; }
+    .pass-wrap input { padding-right: 6.5rem; }
     .toggle-pass {
       position: absolute;
       right: 0.55rem;
@@ -116,7 +118,7 @@
       border: none;
       border-radius: 7px;
       padding: 0.25rem 0.55rem;
-      color: #0f172a;
+      color: var(--text);
       font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
@@ -126,14 +128,38 @@
       padding: 0.8rem;
       border-radius: 10px;
       font-size: 0.95rem;
-      background: #0f766e;
+      background: var(--teal);
       color: #ffffff;
       margin-top: 0.25rem;
     }
-    .login-submit:hover { background: #115e59; }
+    .login-submit:hover { background: var(--teal-dark); }
 
     /* DATABASE SCREEN */
     .app-wrap { display: none; max-width: 1580px; margin: 1.25rem auto; padding: 0 1rem; }
+    .section-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .tab-btn {
+      padding: 0.72rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-btn.nat.active { background: #0369a1; border-color: #0369a1; }
+    .tab-btn.soc.active { background: #92400e; border-color: #92400e; }
+
     .school-banner {
       background: linear-gradient(135deg, #0f355e, #1d5b96);
       color: #fff;
@@ -141,8 +167,10 @@
       padding: 1.15rem 1.4rem;
       margin-bottom: 1rem;
     }
+    .school-banner.nat { background: linear-gradient(135deg, #0c4a6e, #0284c7); }
+    .school-banner.soc { background: linear-gradient(135deg, #78350f, #d97706); }
     .school-banner h1 { font-size: 1.3rem; line-height: 1.3; }
-    .school-banner p { font-size: 0.88rem; color: rgba(255,255,255,0.88); }
+    .school-banner p { font-size: 0.88rem; color: rgba(255,255,255,0.9); }
 
     .stats {
       display: grid;
@@ -166,7 +194,6 @@
       font-size: 0.88rem;
       background: #fff;
     }
-    input:disabled { background: #f1f5f9; color: #94a3b8; }
     .preview-bar {
       margin-top: 0.8rem;
       padding: 0.7rem 0.9rem;
@@ -188,15 +215,13 @@
     .badge { display: inline-block; padding: 0.18rem 0.48rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
     .pass { background: #dcfce7; color: #166534; }
     .fail { background: #fee2e2; color: #991b1b; }
-    .stream-nat { background: #e0f2fe; color: #0369a1; }
-    .stream-soc { background: #fef3c7; color: #92400e; }
     .msg { margin-top: 0.65rem; font-size: 0.88rem; font-weight: 600; color: var(--ok); }
     .err { color: var(--danger); }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand" id="brandText">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School (11–12)</div>
+    <div class="brand" id="brandText">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School</div>
     <div style="display:flex;gap:0.5rem;align-items:center;">
       <button class="btn btn-lang" onclick="toggleLang()" id="langBtn">English</button>
       <button class="btn btn-accent" onclick="logout()" id="logoutBtn" style="display:none;">ውጣ</button>
@@ -237,48 +262,31 @@
 
   <!-- DATABASE SCREEN -->
   <main class="app-wrap" id="dbScreen">
-    <section class="school-banner">
-      <h1 id="bannerTitle">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት — Grade 11–12</h1>
-      <p id="bannerSub">Natural Science (10 Subjects / 1000) & Social Science (8 Subjects / 800) — Separate Merit Ranking</p>
+    <div class="section-tabs">
+      <button class="tab-btn active" id="tab-g9_10" onclick="switchSection('g9_10')">9–10 (13/1300)</button>
+      <button class="tab-btn nat" id="tab-nat_11_12" onclick="switchSection('nat_11_12')">11–12 Natural Science (10/1000)</button>
+      <button class="tab-btn soc" id="tab-soc_11_12" onclick="switchSection('soc_11_12')">11–12 Social Science (8/800)</button>
+    </div>
+
+    <section class="school-banner" id="bannerBox">
+      <h1 id="bannerTitle">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት — Grade 9–10</h1>
+      <p id="bannerSub">13 Subjects / 1300 Max — Separate Grade 9 & Grade 10 Merit Ranking</p>
       <div id="storageStatus" style="margin-top:0.45rem;font-size:0.8rem;opacity:0.92;">
         Offline Storage: Checking...
       </div>
     </section>
 
-    <div class="stats">
-      <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Total Students (11–12)</div></div>
-      <div class="stat"><div class="num" id="statNat">0</div><div class="lbl">Natural Science</div></div>
-      <div class="stat"><div class="num" id="statSoc">0</div><div class="lbl">Social Science</div></div>
-      <div class="stat"><div class="num" id="statAvg">0%</div><div class="lbl">Average Score</div></div>
-    </div>
+    <div class="stats" id="statsRow"></div>
 
     <section class="panel">
-      <h2>አዲስ ተማሪ እና ውጤት አክል / Add Student (Grade 11–12)</h2>
+      <h2 id="formTitle">አዲስ ተማሪ እና ውጤት አክል</h2>
       <form onsubmit="saveStudent(event)" oninput="updatePreview()">
         <input type="hidden" id="editIndex" value="-1" />
-        <div class="grid" id="formGrid">
-          <div><label for="stId">ID / Roll No.</label><input id="stId" required placeholder="SHS-2026-001" /></div>
-          <div><label for="stName">ሙሉ ስም / Name</label><input id="stName" required placeholder="ዳዊት በቀለ" /></div>
-          <div>
-            <label for="stGrade">ክፍል / Grade</label>
-            <select id="stGrade">
-              <option value="Grade 11">Grade 11</option>
-              <option value="Grade 12">Grade 12</option>
-            </select>
-          </div>
-          <div>
-            <label for="stStream">Stream (11–12)</label>
-            <select id="stStream" onchange="syncStreamInputs(); updatePreview();">
-              <option value="Natural Science">Natural Science (10)</option>
-              <option value="Social Science">Social Science (8)</option>
-            </select>
-          </div>
-          <div><label for="stPhone">የወላጅ ስልክ</label><input id="stPhone" required placeholder="+251 9..." /></div>
-        </div>
+        <div class="grid" id="formGrid"></div>
 
         <div class="preview-bar">
-          <span id="prevStream">Stream: Natural Science</span>
-          <span id="prevTotal">Total: 0.0 / 1000</span>
+          <span id="prevSection">Section: Grade 9–10</span>
+          <span id="prevTotal">Total: 0.0 / 1300</span>
           <span id="prevAvg">Avg: 0.0%</span>
         </div>
 
@@ -291,15 +299,11 @@
     </section>
 
     <section class="panel">
-      <h2>የ11–12 ተማሪዎች Database (Natural & Social Merit)</h2>
+      <h2 id="tableTitle">የተማሪዎች Database (Merit)</h2>
       <div class="toolbar">
         <div class="toolbar-left">
-          <input id="searchBox" oninput="renderDB()" placeholder="በስም ወይም በID ፈልግ..." style="max-width:240px;" />
-          <select id="streamFilter" onchange="renderDB()" style="max-width:210px;">
-            <option value="ALL">All Streams (Merged View)</option>
-            <option value="Natural Science">Natural Science Merit Only</option>
-            <option value="Social Science">Social Science Merit Only</option>
-          </select>
+          <input id="searchBox" oninput="renderSection()" placeholder="በስም ወይም በID ፈልግ..." style="max-width:240px;" />
+          <select id="subFilter" onchange="renderSection()" style="max-width:210px;"></select>
         </div>
         <div class="toolbar-right">
           <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
@@ -321,61 +325,105 @@
   </main>
 
   <script>
-    const DB_KEY = "selamber_11_12_streams_v1";
-    const IDB_NAME = "selamber_shs_offline_db";
-    const IDB_STORE = "students_11_12";
     const AUTH_USER = "principal";
     // Demo client-side credentials; use backend auth for production
     const AUTH_PASS = "Selamber@2026";
+    const IDB_NAME = "selamber_shs_separated_db";
 
-    const ALLOWED_GRADES = new Set(["Grade 11", "Grade 12"]);
-
-    const ALL_SUBJECTS = [
-      { key: "maths", label: "Maths" },
-      { key: "english", label: "English" },
-      { key: "physics", label: "Physics" },
-      { key: "chemistry", label: "Chemistry" },
-      { key: "biology", label: "Biology" },
-      { key: "history", label: "History" },
-      { key: "geography", label: "Geography" },
-      { key: "economics", label: "Economics" },
-      { key: "ict", label: "ICT" },
-      { key: "agriculture", label: "Agriculture" },
-      { key: "it_maintenance", label: "IT Maintenance" },
-      { key: "marketing", label: "Marketing" },
-      { key: "gamotho", label: "Gamotho" },
-      { key: "health", label: "Health" }
-    ];
-
-    const STREAM_SUBJECTS = {
-      "Natural Science": [
-        "maths", "physics", "chemistry", "biology", "english",
-        "ict", "agriculture", "it_maintenance", "health", "gamotho"
-      ],
-      "Social Science": [
-        "maths", "english", "geography", "economics",
-        "history", "marketing", "ict", "gamotho"
-      ]
+    const SECTIONS = {
+      g9_10: {
+        key: "g9_10",
+        label: "Grade 9–10",
+        bannerClass: "",
+        subText: "13 Subjects / 1300 Max — Separate Grade 9 & Grade 10 Merit Ranking",
+        storageKey: "selamber_db_9_10_v2",
+        storeName: "students_9_10",
+        subOptions: ["Grade 9", "Grade 10"],
+        subLabel: "ክፍል / Grade",
+        filterAll: "All Grades (9 & 10)",
+        subjects: [
+          { key: "maths", label: "Maths" },
+          { key: "english", label: "English" },
+          { key: "amharic", label: "Amharic" },
+          { key: "physics", label: "Physics" },
+          { key: "chemistry", label: "Chemistry" },
+          { key: "biology", label: "Biology" },
+          { key: "history", label: "History" },
+          { key: "geography", label: "Geography" },
+          { key: "citizenship", label: "Citizenship" },
+          { key: "ict", label: "ICT" },
+          { key: "gamotho", label: "Gamotho" },
+          { key: "hpe", label: "HPE" },
+          { key: "economics", label: "Economics" }
+        ]
+      },
+      nat_11_12: {
+        key: "nat_11_12",
+        label: "11–12 Natural Science",
+        bannerClass: "nat",
+        subText: "10 Subjects / 1000 Max — Natural Science Merit Ranking",
+        storageKey: "selamber_db_nat_11_12_v1",
+        storeName: "students_nat_11_12",
+        subOptions: ["Grade 11", "Grade 12"],
+        subLabel: "ክፍል / Grade",
+        filterAll: "All Grades (11 & 12)",
+        subjects: [
+          { key: "maths", label: "Maths" },
+          { key: "physics", label: "Physics" },
+          { key: "chemistry", label: "Chemistry" },
+          { key: "biology", label: "Biology" },
+          { key: "english", label: "English" },
+          { key: "ict", label: "ICT" },
+          { key: "agriculture", label: "Agriculture" },
+          { key: "it_maintenance", label: "IT Maintenance" },
+          { key: "health", label: "Health" },
+          { key: "gamotho", label: "Gamotho" }
+        ]
+      },
+      soc_11_12: {
+        key: "soc_11_12",
+        label: "11–12 Social Science",
+        bannerClass: "soc",
+        subText: "8 Subjects / 800 Max — Social Science Merit Ranking",
+        storageKey: "selamber_db_soc_11_12_v1",
+        storeName: "students_soc_11_12",
+        subOptions: ["Grade 11", "Grade 12"],
+        subLabel: "ክፍል / Grade",
+        filterAll: "All Grades (11 & 12)",
+        subjects: [
+          { key: "maths", label: "Maths" },
+          { key: "english", label: "English" },
+          { key: "geography", label: "Geography" },
+          { key: "economics", label: "Economics" },
+          { key: "history", label: "History" },
+          { key: "marketing", label: "Marketing" },
+          { key: "ict", label: "ICT" },
+          { key: "gamotho", label: "Gamotho" }
+        ]
+      }
     };
 
+    let currentSection = "g9_10";
     let lang = "am";
-    let idbReady = null;
+    let idbPromise = null;
 
     function openIDB() {
-      if (idbReady) return idbReady;
-      idbReady = new Promise((resolve, reject) => {
+      if (idbPromise) return idbPromise;
+      idbPromise = new Promise(resolve => {
         if (!("indexedDB" in window)) return resolve(null);
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = () => {
           const db = req.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE, { keyPath: "id" });
-          }
+          Object.values(SECTIONS).forEach(sec => {
+            if (!db.objectStoreNames.contains(sec.storeName)) {
+              db.createObjectStore(sec.storeName, { keyPath: "id" });
+            }
+          });
         };
         req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      }).catch(() => null);
-      return idbReady;
+        req.onerror = () => resolve(null);
+      });
+      return idbPromise;
     }
 
     async function requestPersistentStorage() {
@@ -385,70 +433,45 @@
           const el = document.getElementById("storageStatus");
           if (el) {
             el.textContent = granted
-              ? "Offline Storage: Protected (Persistent)"
-              : "Offline Storage: Active (Backup JSON recommended)";
+              ? "Offline Storage: Protected (Separated per Section)"
+              : "Offline Storage: Active (Separated per Section)";
           }
         }
       } catch {}
     }
 
-    async function syncFromIDBToUI() {
+    function loadSectionRows(secKey) {
+      const sec = SECTIONS[secKey];
+      try {
+        const raw = JSON.parse(localStorage.getItem(sec.storageKey) || "[]");
+        return Array.isArray(raw) ? raw : [];
+      } catch { return []; }
+    }
+
+    async function saveSectionRows(secKey, rows) {
+      const sec = SECTIONS[secKey];
+      localStorage.setItem(sec.storageKey, JSON.stringify(rows));
       const db = await openIDB();
       if (!db) return;
-      const tx = db.transaction(IDB_STORE, "readonly");
-      const store = tx.objectStore(IDB_STORE);
-      const req = store.getAll();
+      const tx = db.transaction(sec.storeName, "readwrite");
+      const store = tx.objectStore(sec.storeName);
+      store.clear();
+      rows.forEach(r => store.put(r));
+    }
+
+    async function syncSectionFromIDB(secKey) {
+      const sec = SECTIONS[secKey];
+      const db = await openIDB();
+      if (!db) return;
+      const tx = db.transaction(sec.storeName, "readonly");
+      const req = tx.objectStore(sec.storeName).getAll();
       req.onsuccess = () => {
-        const rows = (req.result || []).filter(isValidRecord);
-        if (rows.length > 0) {
-          localStorage.setItem(DB_KEY, JSON.stringify(rows));
-          renderDB();
+        const rows = req.result || [];
+        if (rows.length > 0 && loadSectionRows(secKey).length === 0) {
+          localStorage.setItem(sec.storageKey, JSON.stringify(rows));
+          if (currentSection === secKey) renderSection();
         }
       };
-    }
-
-    async function persistRowsEverywhere(rows) {
-      const clean = rows.filter(isValidRecord);
-      localStorage.setItem(DB_KEY, JSON.stringify(clean));
-      localStorage.setItem(DB_KEY + "_last_saved", new Date().toISOString());
-
-      const db = await openIDB();
-      if (!db) return;
-      const tx = db.transaction(IDB_STORE, "readwrite");
-      const store = tx.objectStore(IDB_STORE);
-      store.clear();
-      clean.forEach(r => store.put(r));
-    }
-
-    function initUI() {
-      const formGrid = document.getElementById("formGrid");
-      const subjectHtml = ALL_SUBJECTS.map(s => `
-        <div>
-          <label for="s_${s.key}">${s.label} (0–100)</label>
-          <input id="s_${s.key}" type="number" min="0" max="100" step="0.1" required value="0" />
-        </div>
-      `).join("");
-      formGrid.insertAdjacentHTML("beforeend", subjectHtml);
-
-      const head = document.getElementById("tableHeadRow");
-      head.innerHTML = [
-        "Stream Merit", "ID", "Name", "Grade", "Stream",
-        ...ALL_SUBJECTS.map(s => s.label),
-        "Total", "Avg %", "Status", "Actions"
-      ].map(h => `<th>${h}</th>`).join("");
-
-      syncStreamInputs();
-    }
-
-    function syncStreamInputs() {
-      const stream = document.getElementById("stStream").value;
-      const active = new Set(STREAM_SUBJECTS[stream] || []);
-      ALL_SUBJECTS.forEach(s => {
-        const el = document.getElementById("s_" + s.key);
-        const enabled = active.has(s.key);
-        el.disabled = !enabled;
-        if (!enabled) el.value = 0;
-      });
     }
 
     function toggleLang() {
@@ -462,53 +485,6 @@
       const show = input.type === "password";
       input.type = show ? "text" : "password";
       btn.textContent = show ? "ደብቅ / Hide" : "አሳይ / Show";
-    }
-
-    function clampScore(v) {
-      const n = Number(v);
-      return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0;
-    }
-
-    function readScoresFromForm(stream) {
-      const active = new Set(STREAM_SUBJECTS[stream] || []);
-      const scores = {};
-      ALL_SUBJECTS.forEach(s => {
-        scores[s.key] = active.has(s.key) ? clampScore(document.getElementById("s_" + s.key).value) : 0;
-      });
-      return scores;
-    }
-
-    function calcSummary(stream, scores) {
-      const keys = STREAM_SUBJECTS[stream] || STREAM_SUBJECTS["Natural Science"];
-      const total = keys.reduce((sum, k) => sum + clampScore(scores?.[k]), 0);
-      const maxTotal = keys.length * 100;
-      const avg = total / keys.length;
-      return { total, maxTotal, avg };
-    }
-
-    function updatePreview() {
-      const stream = document.getElementById("stStream").value;
-      const { total, maxTotal, avg } = calcSummary(stream, readScoresFromForm(stream));
-      document.getElementById("prevStream").textContent = `Stream: ${stream}`;
-      document.getElementById("prevTotal").textContent = `Total: ${total.toFixed(1)} / ${maxTotal}`;
-      document.getElementById("prevAvg").textContent = `Avg: ${avg.toFixed(1)}%`;
-    }
-
-    function isValidRecord(r) {
-      return r &&
-        ALLOWED_GRADES.has(r.grade) &&
-        (r.stream === "Natural Science" || r.stream === "Social Science");
-    }
-
-    function loadDB() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(DB_KEY) || "[]");
-        return Array.isArray(raw) ? raw.filter(isValidRecord) : [];
-      } catch { return []; }
-    }
-
-    function saveDB(rows) {
-      persistRowsEverywhere(rows);
     }
 
     function handleLogin(e) {
@@ -529,8 +505,7 @@
       document.getElementById("dbScreen").style.display = "block";
       document.getElementById("logoutBtn").style.display = "inline-block";
       requestPersistentStorage();
-      updatePreview();
-      renderDB();
+      switchSection(currentSection);
     }
 
     function logout() {
@@ -541,59 +516,124 @@
       document.getElementById("passInput").value = "";
     }
 
+    function switchSection(secKey) {
+      currentSection = secKey;
+      const sec = SECTIONS[secKey];
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + secKey).classList.add("active");
+
+      const banner = document.getElementById("bannerBox");
+      banner.className = "school-banner " + sec.bannerClass;
+      document.getElementById("bannerTitle").textContent = `ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት — ${sec.label}`;
+      document.getElementById("bannerSub").textContent = sec.subText;
+      document.getElementById("formTitle").textContent = `አዲስ ተማሪ አክል — ${sec.label}`;
+      document.getElementById("tableTitle").textContent = `Database & Merit — ${sec.label}`;
+
+      const subFilter = document.getElementById("subFilter");
+      subFilter.innerHTML = `<option value="ALL">${sec.filterAll}</option>` +
+        sec.subOptions.map(g => `<option value="${g}">${g} Merit Only</option>`).join("");
+
+      const formGrid = document.getElementById("formGrid");
+      formGrid.innerHTML = `
+        <div><label for="stId">ID / Roll No.</label><input id="stId" required placeholder="SHS-001" /></div>
+        <div><label for="stName">ሙሉ ስም / Name</label><input id="stName" required placeholder="ዳዊት በቀለ" /></div>
+        <div>
+          <label for="stSub">${sec.subLabel}</label>
+          <select id="stSub">${sec.subOptions.map(g => `<option value="${g}">${g}</option>`).join("")}</select>
+        </div>
+        <div><label for="stPhone">የወላጅ ስልክ</label><input id="stPhone" required placeholder="+251 9..." /></div>
+        ${sec.subjects.map(s => `
+          <div>
+            <label for="s_${s.key}">${s.label} (0–100)</label>
+            <input id="s_${s.key}" type="number" min="0" max="100" step="0.1" required value="0" />
+          </div>
+        `).join("")}
+      `;
+
+      document.getElementById("tableHeadRow").innerHTML = [
+        "Merit", "ID", "Name", "Grade",
+        ...sec.subjects.map(s => s.label),
+        "Total", "Avg %", "Status", "Actions"
+      ].map(h => `<th>${h}</th>`).join("");
+
+      cancelEdit();
+      syncSectionFromIDB(secKey);
+      renderSection();
+    }
+
+    function clampScore(v) {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0;
+    }
+
+    function readScoresFromForm(sec) {
+      const scores = {};
+      sec.subjects.forEach(s => {
+        scores[s.key] = clampScore(document.getElementById("s_" + s.key).value);
+      });
+      return scores;
+    }
+
+    function calcSummary(sec, scores) {
+      const total = sec.subjects.reduce((sum, s) => sum + clampScore(scores?.[s.key]), 0);
+      const maxTotal = sec.subjects.length * 100;
+      const avg = total / sec.subjects.length;
+      return { total, maxTotal, avg };
+    }
+
+    function updatePreview() {
+      const sec = SECTIONS[currentSection];
+      const { total, maxTotal, avg } = calcSummary(sec, readScoresFromForm(sec));
+      document.getElementById("prevSection").textContent = `Section: ${sec.label}`;
+      document.getElementById("prevTotal").textContent = `Total: ${total.toFixed(1)} / ${maxTotal}`;
+      document.getElementById("prevAvg").textContent = `Avg: ${avg.toFixed(1)}%`;
+    }
+
     function saveStudent(e) {
       e.preventDefault();
-      const rows = loadDB();
+      const sec = SECTIONS[currentSection];
+      const rows = loadSectionRows(currentSection);
       const editIdx = Number(document.getElementById("editIndex").value);
       const id = document.getElementById("stId").value.trim();
-      const grade = document.getElementById("stGrade").value;
-      const stream = document.getElementById("stStream").value;
       const msg = document.getElementById("dbMsg");
-
-      if (!ALLOWED_GRADES.has(grade)) {
-        msg.className = "msg err";
-        msg.textContent = "Only Grade 11 and Grade 12 are allowed.";
-        return;
-      }
 
       if (rows.some((r, i) => i !== editIdx && r.id.toLowerCase() === id.toLowerCase())) {
         msg.className = "msg err";
-        msg.textContent = "This ID already exists.";
+        msg.textContent = "This ID already exists in this section.";
         return;
       }
 
       const record = {
         id,
         name: document.getElementById("stName").value.trim(),
-        grade,
-        stream,
+        grade: document.getElementById("stSub").value,
         phone: document.getElementById("stPhone").value.trim(),
-        scores: readScoresFromForm(stream)
+        scores: readScoresFromForm(sec)
       };
 
       if (editIdx >= 0) rows[editIdx] = record;
       else rows.push(record);
 
-      saveDB(rows);
+      saveSectionRows(currentSection, rows);
       cancelEdit();
       msg.className = "msg";
       msg.textContent = "Record saved.";
-      renderDB();
+      renderSection();
     }
 
     function editStudent(id) {
-      const rows = loadDB();
+      const sec = SECTIONS[currentSection];
+      const rows = loadSectionRows(currentSection);
       const idx = rows.findIndex(r => r.id === id);
       if (idx === -1) return;
       const r = rows[idx];
       document.getElementById("editIndex").value = idx;
       document.getElementById("stId").value = r.id;
       document.getElementById("stName").value = r.name;
-      document.getElementById("stGrade").value = ALLOWED_GRADES.has(r.grade) ? r.grade : "Grade 11";
-      document.getElementById("stStream").value = r.stream;
+      document.getElementById("stSub").value = r.grade;
       document.getElementById("stPhone").value = r.phone;
-      syncStreamInputs();
-      ALL_SUBJECTS.forEach(s => {
+      sec.subjects.forEach(s => {
         document.getElementById("s_" + s.key).value = r.scores?.[s.key] ?? 0;
       });
       document.getElementById("btnAdd").textContent = "Update Record";
@@ -603,84 +643,66 @@
     }
 
     function cancelEdit() {
+      const sec = SECTIONS[currentSection];
       document.getElementById("editIndex").value = "-1";
-      document.getElementById("stId").value = "";
+      const idEl = document.getElementById("stId");
+      if (!idEl) return;
+      idEl.value = "";
       document.getElementById("stName").value = "";
-      document.getElementById("stGrade").value = "Grade 11";
-      document.getElementById("stStream").value = "Natural Science";
       document.getElementById("stPhone").value = "";
-      syncStreamInputs();
-      ALL_SUBJECTS.forEach(s => { document.getElementById("s_" + s.key).value = 0; });
+      sec.subjects.forEach(s => { document.getElementById("s_" + s.key).value = 0; });
       document.getElementById("btnAdd").textContent = "ወደ Database አስቀምጥ";
       document.getElementById("btnCancel").style.display = "none";
       updatePreview();
     }
 
     function deleteStudent(id) {
-      saveDB(loadDB().filter(r => r.id !== id));
-      renderDB();
+      const rows = loadSectionRows(currentSection).filter(r => r.id !== id);
+      saveSectionRows(currentSection, rows);
+      renderSection();
     }
 
-    function computeStreamMerits(rows) {
-      const meritMap = new Map();
-      ["Natural Science", "Social Science"].forEach(stream => {
-        const group = rows
-          .filter(r => r.stream === stream)
-          .sort((a, b) => calcSummary(stream, b.scores).avg - calcSummary(stream, a.scores).avg);
-        group.forEach((r, idx) => {
-          meritMap.set(r.id, { rank: idx + 1, count: group.length, tag: stream === "Natural Science" ? "Nat" : "Soc" });
-        });
-      });
-      return meritMap;
+    function computeMerits(sec, rows) {
+      const map = new Map();
+      const sorted = [...rows].sort((a, b) => calcSummary(sec, b.scores).avg - calcSummary(sec, a.scores).avg);
+      sorted.forEach((r, idx) => map.set(r.id, { rank: idx + 1, count: sorted.length }));
+      return map;
     }
 
-    function renderDB() {
-      const rows = loadDB();
-      const natCount = rows.filter(r => r.stream === "Natural Science").length;
-      const socCount = rows.filter(r => r.stream === "Social Science").length;
-      const avgs = rows.map(r => calcSummary(r.stream, r.scores).avg);
+    function renderSection() {
+      const sec = SECTIONS[currentSection];
+      const rows = loadSectionRows(currentSection);
+      const avgs = rows.map(r => calcSummary(sec, r.scores).avg);
       const classAvg = rows.length ? (avgs.reduce((a, b) => a + b, 0) / rows.length).toFixed(1) : "0";
+      const passCount = rows.filter(r => calcSummary(sec, r.scores).avg >= 50).length;
 
-      document.getElementById("statTotal").textContent = rows.length;
-      document.getElementById("statNat").textContent = natCount;
-      document.getElementById("statSoc").textContent = socCount;
-      document.getElementById("statAvg").textContent = `${classAvg}%`;
+      document.getElementById("statsRow").innerHTML = `
+        <div class="stat"><div class="num">${rows.length}</div><div class="lbl">Students (${sec.label})</div></div>
+        <div class="stat"><div class="num">${passCount}</div><div class="lbl">Pass (≥50%)</div></div>
+        <div class="stat"><div class="num">${rows.length - passCount}</div><div class="lbl">Needs Support</div></div>
+        <div class="stat"><div class="num">${classAvg}%</div><div class="lbl">Average Score</div></div>
+      `;
 
-      const meritMap = computeStreamMerits(rows);
+      const meritMap = computeMerits(sec, rows);
       const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
-      const sf = document.getElementById("streamFilter").value;
+      const gf = document.getElementById("subFilter").value;
 
       const filtered = rows
-        .filter(r => {
-          const matchStream = sf === "ALL" || r.stream === sf;
-          const matchQ = !q || r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q);
-          return matchStream && matchQ;
-        })
-        .sort((a, b) => {
-          if (sf === "ALL") {
-            const rankA = meritMap.get(a.id)?.rank ?? 9999;
-            const rankB = meritMap.get(b.id)?.rank ?? 9999;
-            return rankA - rankB || a.stream.localeCompare(b.stream);
-          }
-          return calcSummary(sf, b.scores).avg - calcSummary(sf, a.scores).avg;
-        });
+        .filter(r => (gf === "ALL" || r.grade === gf) && (!q || r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q)))
+        .sort((a, b) => calcSummary(sec, b.scores).avg - calcSummary(sec, a.scores).avg);
 
-      const body = document.getElementById("dbBody");
-      body.innerHTML = filtered.map(r => {
+      document.getElementById("dbBody").innerHTML = filtered.map(r => {
         const sc = r.scores || {};
-        const active = new Set(STREAM_SUBJECTS[r.stream] || []);
-        const { total, maxTotal, avg } = calcSummary(r.stream, sc);
-        const m = meritMap.get(r.id) || { rank: "-", count: "-", tag: "" };
+        const { total, maxTotal, avg } = calcSummary(sec, sc);
+        const m = meritMap.get(r.id) || { rank: "-", count: "-" };
         const isPass = avg >= 50;
-        const cells = ALL_SUBJECTS.map(s => active.has(s.key) ? `<td>${clampScore(sc[s.key])}</td>` : `<td>—</td>`).join("");
-        const streamCls = r.stream === "Natural Science" ? "stream-nat" : "stream-soc";
+        const cells = sec.subjects.map(s => `<td>${clampScore(sc[s.key])}</td>`).join("");
         return `
           <tr>
-            <td><strong>${m.tag} #${m.rank}</strong> <span style="color:#64748b;">/${m.count}</span></td>
+            <td><strong>#${m.rank}</strong> <span style="color:#64748b;">/${m.count}</span></td>
             <td>${escapeHtml(r.id)}</td>
             <td>${escapeHtml(r.name)}</td>
             <td>${escapeHtml(r.grade)}</td>
-            <td><span class="badge ${streamCls}">${escapeHtml(r.stream)}</span></td>
             ${cells}
             <td><strong>${total.toFixed(1)}</strong> / ${maxTotal}</td>
             <td><strong>${avg.toFixed(1)}%</strong></td>
@@ -692,27 +714,25 @@
             </td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="${ALL_SUBJECTS.length + 9}">No records found.</td></tr>`;
+      }).join("") || `<tr><td colspan="${sec.subjects.length + 8}">No records found.</td></tr>`;
     }
 
     function printStudentCard(id) {
-      const rows = loadDB();
+      const sec = SECTIONS[currentSection];
+      const rows = loadSectionRows(currentSection);
       const r = rows.find(x => x.id === id);
       if (!r) return;
-
-      const meritMap = computeStreamMerits(rows);
-      const m = meritMap.get(r.id) || { rank: "-", count: "-", tag: "" };
-      const keys = STREAM_SUBJECTS[r.stream] || [];
-      const labelMap = Object.fromEntries(ALL_SUBJECTS.map(s => [s.key, s.label]));
-      const { total, maxTotal, avg } = calcSummary(r.stream, r.scores || {});
+      const meritMap = computeMerits(sec, rows);
+      const m = meritMap.get(r.id) || { rank: "-", count: "-" };
+      const { total, maxTotal, avg } = calcSummary(sec, r.scores || {});
       const status = avg >= 50 ? "PASS" : "FAIL";
       const issuedDate = new Date().toLocaleDateString("en-GB");
 
-      const subjectRows = keys.map((k, idx) => `
+      const subjectRows = sec.subjects.map((s, idx) => `
         <tr>
           <td>${idx + 1}</td>
-          <td>${escapeHtml(labelMap[k] || k)}</td>
-          <td style="text-align:right;font-weight:700;">${clampScore(r.scores?.[k])} / 100</td>
+          <td>${escapeHtml(s.label)}</td>
+          <td style="text-align:right;font-weight:700;">${clampScore(r.scores?.[s.key])} / 100</td>
         </tr>
       `).join("");
 
@@ -746,17 +766,17 @@
             <div class="head">
               <div>
                 <h1>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት</h1>
-                <div style="font-size:0.86rem;color:#475569;">Selamber High School — Grade 11–12 Merit Report Card</div>
+                <div style="font-size:0.86rem;color:#475569;">Selamber High School — ${escapeHtml(sec.label)} Merit Report Card</div>
               </div>
-              <div class="rank-box">${m.tag} #${m.rank} / ${m.count}</div>
+              <div class="rank-box">#${m.rank} / ${m.count}</div>
             </div>
             <div class="meta">
               <div><strong>ስም / Name:</strong> ${escapeHtml(r.name)}</div>
               <div><strong>ID:</strong> ${escapeHtml(r.id)}</div>
               <div><strong>ክፍል / Grade:</strong> ${escapeHtml(r.grade)}</div>
-              <div><strong>Stream:</strong> ${escapeHtml(r.stream)}</div>
               <div><strong>የወላጅ ስልክ:</strong> ${escapeHtml(r.phone)}</div>
-              <div><strong>ሁኔታ / Status:</strong> ${status} (Issued: ${issuedDate})</div>
+              <div><strong>ሁኔታ / Status:</strong> ${status}</div>
+              <div><strong>ቀን / Issued:</strong> ${issuedDate}</div>
             </div>
             <table>
               <thead><tr><th style="width:48px;">#</th><th>Subject</th><th style="text-align:right;">Score</th></tr></thead>
@@ -765,7 +785,7 @@
             <div class="summary">
               <span>Total: ${total.toFixed(1)} / ${maxTotal}</span>
               <span>Average: ${avg.toFixed(1)}%</span>
-              <span>Stream Merit: ${m.tag} #${m.rank}</span>
+              <span>Merit: #${m.rank} / ${m.count}</span>
             </div>
             <div class="sign-row">
               <div class="sign-line">የርዕሰ መምህር ፊርማ / Principal Signature</div>
@@ -802,26 +822,27 @@
     }
 
     function exportCSV() {
-      const rows = loadDB();
-      const meritMap = computeStreamMerits(rows);
-      const header = ["Stream Merit", "ID", "Name", "Grade", "Stream", ...ALL_SUBJECTS.map(s => s.label), "Total", "Max", "Avg", "Status"];
+      const sec = SECTIONS[currentSection];
+      const rows = loadSectionRows(currentSection);
+      const meritMap = computeMerits(sec, rows);
+      const header = ["Merit", "ID", "Name", "Grade", ...sec.subjects.map(s => s.label), "Total", "Max", "Avg", "Status"];
       const lines = rows.map(r => {
         const sc = r.scores || {};
-        const active = new Set(STREAM_SUBJECTS[r.stream] || []);
-        const { total, maxTotal, avg } = calcSummary(r.stream, sc);
+        const { total, maxTotal, avg } = calcSummary(sec, sc);
         const m = meritMap.get(r.id);
         return [
-          m ? `${m.tag} #${m.rank}` : "",
-          r.id, r.name, r.grade, r.stream,
-          ...ALL_SUBJECTS.map(s => active.has(s.key) ? clampScore(sc[s.key]) : ""),
+          m ? `#${m.rank}` : "",
+          r.id, r.name, r.grade,
+          ...sec.subjects.map(s => clampScore(sc[s.key])),
           total.toFixed(1), maxTotal, avg.toFixed(1), avg >= 50 ? "Pass" : "Fail"
         ].map(v => `"${String(v).replaceAll('"', '""')}"`).join(",");
       });
-      downloadFile("selamber_11_12_streams_merit.csv", [header.join(","), ...lines].join("\n"), "text/csv;charset=utf-8;");
+      downloadFile(`selamber_${sec.key}_merit.csv`, [header.join(","), ...lines].join("\n"), "text/csv;charset=utf-8;");
     }
 
     function exportJSON() {
-      downloadFile("selamber_11_12_backup.json", JSON.stringify(loadDB(), null, 2), "application/json");
+      const sec = SECTIONS[currentSection];
+      downloadFile(`selamber_${sec.key}_backup.json`, JSON.stringify(loadSectionRows(currentSection), null, 2), "application/json");
     }
 
     function importJSON(e) {
@@ -832,9 +853,8 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (!Array.isArray(parsed)) throw new Error();
-          const clean = parsed.filter(isValidRecord);
-          saveDB(clean);
-          renderDB();
+          saveSectionRows(currentSection, parsed);
+          renderSection();
         } catch {
           alert("Invalid JSON backup file.");
         }
@@ -859,8 +879,6 @@
       return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
-    initUI();
-    syncFromIDBToUI();
     if (sessionStorage.getItem("selamber_auth") === "1") showApp();
   </script>
 </body>
