@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School</title>
+  <title>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School (11–12)</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -47,6 +47,7 @@
     .btn-accent { background: var(--accent); color: #0f172a; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-edit { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .btn-print { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
     .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
 
     /* LOGIN PAGE */
@@ -55,75 +56,105 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      background: radial-gradient(circle at top left, #dbeafe, #eef2f7 55%, #fef9c3);
+      padding: 2rem 1rem;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(234, 179, 8, 0.22), transparent 40%),
+        linear-gradient(160deg, #07192d 0%, #0f355e 55%, #164e85 100%);
     }
-    .login-shell {
+    .login-panel {
       width: 100%;
-      max-width: 880px;
+      max-width: 820px;
       display: grid;
       grid-template-columns: 1fr;
-      background: var(--card);
-      border: 1px solid rgba(15, 53, 94, 0.12);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(15, 53, 94, 0.16);
+      background: #ffffff;
+      box-shadow: 0 28px 70px rgba(2, 12, 27, 0.45);
     }
     @media (min-width: 760px) {
-      .login-shell { grid-template-columns: 1.05fr 1fr; }
+      .login-panel { grid-template-columns: 0.95fr 1.05fr; }
     }
-    .login-hero {
-      background: linear-gradient(155deg, #0b2545 0%, #123c69 65%, #1d5b96 100%);
-      color: #fff;
-      padding: 2.25rem 2rem;
+    .login-aside {
+      background: linear-gradient(180deg, #09203a 0%, #0f355e 100%);
+      color: #f8fafc;
+      padding: 2.2rem 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .school-badge {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: rgba(234, 179, 8, 0.18);
-      border: 1px solid rgba(234, 179, 8, 0.55);
+    .login-crest {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: #eab308;
+      color: #07192d;
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #facc15;
-      margin-bottom: 1.25rem;
+      font-weight: 900;
+      font-size: 1.25rem;
+      margin-bottom: 1.1rem;
     }
-    .login-hero h2 { font-size: 1.4rem; line-height: 1.35; margin-bottom: 0.65rem; }
-    .login-hero p { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.6; }
-    .login-points { margin-top: 1.4rem; display: grid; gap: 0.5rem; font-size: 0.85rem; }
-    .login-form-side { padding: 2.25rem 2rem; display: flex; flex-direction: column; justify-content: center; }
-    .login-form-side h1 { font-size: 1.3rem; color: var(--primary); margin-bottom: 0.3rem; }
-    .login-form-side .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.3rem; }
-    .field { margin-bottom: 1rem; }
-    .field input { padding: 0.72rem 0.85rem; border-radius: 10px; border: 1.5px solid #cbd5e1; }
+    .login-aside h2 { font-size: 1.35rem; line-height: 1.35; margin-bottom: 0.35rem; }
+    .login-aside p { font-size: 1rem; color: rgba(248, 250, 252, 0.88); font-weight: 600; }
+    .login-aside-foot {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.82);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .login-main { padding: 2.2rem 1.95rem; display: flex; flex-direction: column; justify-content: center; }
+    .login-titles { margin-bottom: 1.25rem; }
+    .login-main h1 { font-size: 1.35rem; color: var(--primary); margin-bottom: 0.15rem; }
+    .login-main .sub { margin-bottom: 0; font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+    .field { margin-bottom: 0.95rem; }
+    .field input {
+      padding: 0.74rem 0.88rem;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .field input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 53, 94, 0.14);
+    }
     .pass-wrap { position: relative; }
-    .pass-wrap input { padding-right: 4rem; }
+    .pass-wrap input { padding-right: 6.2rem; }
     .toggle-pass {
       position: absolute;
       right: 0.6rem;
       top: 50%;
       transform: translateY(-50%);
-      background: transparent;
+      background: #e2e8f0;
       border: none;
+      border-radius: 7px;
+      padding: 0.25rem 0.55rem;
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
+    .login-actions { display: grid; gap: 0.55rem; margin-top: 0.35rem; }
     .login-submit {
       width: 100%;
-      padding: 0.78rem;
-      border-radius: 10px;
+      padding: 0.82rem;
+      border-radius: 11px;
       font-size: 0.95rem;
-      background: linear-gradient(135deg, #0f355e, #1d5b96);
+      background: var(--primary);
       color: #fff;
     }
-    .login-foot { margin-top: 1.1rem; font-size: 0.78rem; color: var(--muted); text-align: center; }
+    .login-foot {
+      margin-top: 1.15rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
 
     /* DATABASE SCREEN */
     .app-wrap { display: none; max-width: 1580px; margin: 1.25rem auto; padding: 0 1rem; }
@@ -189,7 +220,7 @@
 </head>
 <body>
   <header>
-    <div class="brand" id="brandText">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School</div>
+    <div class="brand" id="brandText">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት | Selamber High School (11–12)</div>
     <div style="display:flex;gap:0.5rem;align-items:center;">
       <button class="btn btn-lang" onclick="toggleLang()" id="langBtn">English</button>
       <button class="btn btn-accent" onclick="logout()" id="logoutBtn" style="display:none;">ውጣ</button>
@@ -198,42 +229,45 @@
 
   <!-- LOGIN PAGE -->
   <section class="login-wrap" id="loginScreen">
-    <div class="login-shell">
-      <div class="login-hero">
+    <div class="login-panel">
+      <div class="login-aside">
         <div>
-          <div class="school-badge">SHS</div>
-          <h2 id="heroSchoolTitle">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት</h2>
-          <p id="heroSchoolSub">Selamber High School — Natural Science & Social Science Merit Database.</p>
-          <div class="login-points">
-            <div id="pt1">✓ Natural Science Merit (10 Subjects / 1000)</div>
-            <div id="pt2">✓ Social Science Merit (8 Subjects / 800)</div>
-            <div id="pt3">✓ CSV Export & JSON Backup/Restore</div>
-          </div>
+          <div class="login-crest">SHS</div>
+          <h2>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት</h2>
+          <p>Selamber High School</p>
         </div>
-        <div style="font-size:0.78rem;color:rgba(255,255,255,0.7);margin-top:1.75rem;" id="heroFoot">
-          ለርዕሰ መምህር ብቻ የተፈቀደ መግቢያ
+        <div class="login-aside-foot">
+          <span>የርዕሰ መምህር መግቢያ</span>
+          <span>Principal Portal</span>
         </div>
       </div>
 
-      <div class="login-form-side">
-        <h1 id="loginTitle">እንኳን ደህና መጡ</h1>
-        <p class="sub" id="loginSub">ወደ Database ለመግባት መረጃዎን ያስገቡ።</p>
+      <div class="login-main">
+        <div class="login-titles">
+          <h1>ግባ</h1>
+          <p class="sub">Sign In</p>
+        </div>
         <form onsubmit="handleLogin(event)">
           <div class="field">
-            <label for="userInput" id="lblUser">የተጠቃሚ ስም (Username)</label>
-            <input id="userInput" required placeholder="principal" autocomplete="username" />
+            <label for="userInput">የተጠቃሚ ስም / Username</label>
+            <input id="userInput" required autocomplete="username" />
           </div>
           <div class="field">
-            <label for="passInput" id="lblPass">የይለፍ ቃል (Password)</label>
+            <label for="passInput">የይለፍ ቃል / Password</label>
             <div class="pass-wrap">
-              <input id="passInput" type="password" required placeholder="••••••••" autocomplete="current-password" />
-              <button type="button" class="toggle-pass" onclick="togglePassVisibility(this)">Show</button>
+              <input id="passInput" type="password" required autocomplete="current-password" />
+              <button type="button" class="toggle-pass" onclick="togglePassVisibility(this)">አሳይ / Show</button>
             </div>
           </div>
-          <button class="btn login-submit" type="submit" id="btnLogin">ወደ Database ግባ</button>
+          <div class="login-actions">
+            <button class="btn login-submit" type="submit">ግባ / Sign In</button>
+          </div>
           <div class="msg err" id="loginErr"></div>
         </form>
-        <div class="login-foot">© 2026 ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት (Selamber High School)</div>
+        <div class="login-foot">
+          <span>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት</span>
+          <span>Selamber High School</span>
+        </div>
       </div>
     </div>
   </section>
@@ -241,19 +275,22 @@
   <!-- DATABASE SCREEN -->
   <main class="app-wrap" id="dbScreen">
     <section class="school-banner">
-      <h1 id="bannerTitle">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት — Selamber High School</h1>
-      <p id="bannerSub">Natural Science (10 Subjects) & Social Science (8 Subjects) — Separate Merit Ranking</p>
+      <h1 id="bannerTitle">ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት — Grade 11–12</h1>
+      <p id="bannerSub">Natural Science (10 Subjects / 1000) & Social Science (8 Subjects / 800) — Separate Merit Ranking</p>
+      <div id="storageStatus" style="margin-top:0.45rem;font-size:0.8rem;opacity:0.92;">
+        Offline Storage: Checking...
+      </div>
     </section>
 
     <div class="stats">
-      <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Total Students</div></div>
+      <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Total Students (11–12)</div></div>
       <div class="stat"><div class="num" id="statNat">0</div><div class="lbl">Natural Science</div></div>
       <div class="stat"><div class="num" id="statSoc">0</div><div class="lbl">Social Science</div></div>
       <div class="stat"><div class="num" id="statAvg">0%</div><div class="lbl">Average Score</div></div>
     </div>
 
     <section class="panel">
-      <h2>አዲስ ተማሪ እና ውጤት አክል / Add Student</h2>
+      <h2>አዲስ ተማሪ እና ውጤት አክል / Add Student (Grade 11–12)</h2>
       <form onsubmit="saveStudent(event)" oninput="updatePreview()">
         <input type="hidden" id="editIndex" value="-1" />
         <div class="grid" id="formGrid">
@@ -267,7 +304,7 @@
             </select>
           </div>
           <div>
-            <label for="stStream">Stream</label>
+            <label for="stStream">Stream (11–12)</label>
             <select id="stStream" onchange="syncStreamInputs(); updatePreview();">
               <option value="Natural Science">Natural Science (10)</option>
               <option value="Social Science">Social Science (8)</option>
@@ -291,7 +328,7 @@
     </section>
 
     <section class="panel">
-      <h2>የተማሪዎች Database (Separate Stream Merit)</h2>
+      <h2>የ11–12 ተማሪዎች Database (Natural & Social Merit)</h2>
       <div class="toolbar">
         <div class="toolbar-left">
           <input id="searchBox" oninput="renderDB()" placeholder="በስም ወይም በID ፈልግ..." style="max-width:240px;" />
@@ -321,10 +358,14 @@
   </main>
 
   <script>
-    const DB_KEY = "selamber_student_db_streams_v1";
+    const DB_KEY = "selamber_11_12_streams_v1";
+    const IDB_NAME = "selamber_shs_offline_db";
+    const IDB_STORE = "students_11_12";
     const AUTH_USER = "principal";
     // Demo client-side credentials; use backend auth for production
     const AUTH_PASS = "Selamber@2026";
+
+    const ALLOWED_GRADES = new Set(["Grade 11", "Grade 12"]);
 
     const ALL_SUBJECTS = [
       { key: "maths", label: "Maths" },
@@ -355,6 +396,66 @@
     };
 
     let lang = "am";
+    let idbReady = null;
+
+    function openIDB() {
+      if (idbReady) return idbReady;
+      idbReady = new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return resolve(null);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      }).catch(() => null);
+      return idbReady;
+    }
+
+    async function requestPersistentStorage() {
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          const granted = await navigator.storage.persist();
+          const el = document.getElementById("storageStatus");
+          if (el) {
+            el.textContent = granted
+              ? "Offline Storage: Protected (Persistent)"
+              : "Offline Storage: Active (Backup JSON recommended)";
+          }
+        }
+      } catch {}
+    }
+
+    async function syncFromIDBToUI() {
+      const db = await openIDB();
+      if (!db) return;
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const store = tx.objectStore(IDB_STORE);
+      const req = store.getAll();
+      req.onsuccess = () => {
+        const rows = (req.result || []).filter(isValidRecord);
+        if (rows.length > 0) {
+          localStorage.setItem(DB_KEY, JSON.stringify(rows));
+          renderDB();
+        }
+      };
+    }
+
+    async function persistRowsEverywhere(rows) {
+      const clean = rows.filter(isValidRecord);
+      localStorage.setItem(DB_KEY, JSON.stringify(clean));
+      localStorage.setItem(DB_KEY + "_last_saved", new Date().toISOString());
+
+      const db = await openIDB();
+      if (!db) return;
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      const store = tx.objectStore(IDB_STORE);
+      store.clear();
+      clean.forEach(r => store.put(r));
+    }
 
     function initUI() {
       const formGrid = document.getElementById("formGrid");
@@ -397,7 +498,7 @@
       const input = document.getElementById("passInput");
       const show = input.type === "password";
       input.type = show ? "text" : "password";
-      btn.textContent = show ? "Hide" : "Show";
+      btn.textContent = show ? "ደብቅ / Hide" : "አሳይ / Show";
     }
 
     function clampScore(v) {
@@ -430,15 +531,21 @@
       document.getElementById("prevAvg").textContent = `Avg: ${avg.toFixed(1)}%`;
     }
 
+    function isValidRecord(r) {
+      return r &&
+        ALLOWED_GRADES.has(r.grade) &&
+        (r.stream === "Natural Science" || r.stream === "Social Science");
+    }
+
     function loadDB() {
       try {
         const raw = JSON.parse(localStorage.getItem(DB_KEY) || "[]");
-        return Array.isArray(raw) ? raw.filter(r => r.stream === "Natural Science" || r.stream === "Social Science") : [];
+        return Array.isArray(raw) ? raw.filter(isValidRecord) : [];
       } catch { return []; }
     }
 
     function saveDB(rows) {
-      localStorage.setItem(DB_KEY, JSON.stringify(rows));
+      persistRowsEverywhere(rows);
     }
 
     function handleLogin(e) {
@@ -449,7 +556,8 @@
         sessionStorage.setItem("selamber_auth", "1");
         showApp();
       } else {
-        document.getElementById("loginErr").textContent = "Invalid username or password.";
+        document.getElementById("loginErr").textContent =
+          "የተሳሳተ የተጠቃሚ ስም ወይም የይለፍ ቃል / Invalid username or password.";
       }
     }
 
@@ -457,6 +565,7 @@
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("dbScreen").style.display = "block";
       document.getElementById("logoutBtn").style.display = "inline-block";
+      requestPersistentStorage();
       updatePreview();
       renderDB();
     }
@@ -474,8 +583,15 @@
       const rows = loadDB();
       const editIdx = Number(document.getElementById("editIndex").value);
       const id = document.getElementById("stId").value.trim();
+      const grade = document.getElementById("stGrade").value;
       const stream = document.getElementById("stStream").value;
       const msg = document.getElementById("dbMsg");
+
+      if (!ALLOWED_GRADES.has(grade)) {
+        msg.className = "msg err";
+        msg.textContent = "Only Grade 11 and Grade 12 are allowed.";
+        return;
+      }
 
       if (rows.some((r, i) => i !== editIdx && r.id.toLowerCase() === id.toLowerCase())) {
         msg.className = "msg err";
@@ -486,7 +602,7 @@
       const record = {
         id,
         name: document.getElementById("stName").value.trim(),
-        grade: document.getElementById("stGrade").value,
+        grade,
         stream,
         phone: document.getElementById("stPhone").value.trim(),
         scores: readScoresFromForm(stream)
@@ -510,7 +626,7 @@
       document.getElementById("editIndex").value = idx;
       document.getElementById("stId").value = r.id;
       document.getElementById("stName").value = r.name;
-      document.getElementById("stGrade").value = r.grade;
+      document.getElementById("stGrade").value = ALLOWED_GRADES.has(r.grade) ? r.grade : "Grade 11";
       document.getElementById("stStream").value = r.stream;
       document.getElementById("stPhone").value = r.phone;
       syncStreamInputs();
@@ -607,12 +723,119 @@
             <td><strong>${avg.toFixed(1)}%</strong></td>
             <td><span class="badge ${isPass ? "pass" : "fail"}">${isPass ? "Pass" : "Fail"}</span></td>
             <td style="white-space:nowrap;">
+              <button class="btn btn-print" onclick="printStudentCard('${escapeJs(r.id)}')">Print Card</button>
               <button class="btn btn-edit" onclick="editStudent('${escapeJs(r.id)}')">Edit</button>
               <button class="btn btn-danger" onclick="deleteStudent('${escapeJs(r.id)}')">Delete</button>
             </td>
           </tr>
         `;
       }).join("") || `<tr><td colspan="${ALL_SUBJECTS.length + 9}">No records found.</td></tr>`;
+    }
+
+    function printStudentCard(id) {
+      const rows = loadDB();
+      const r = rows.find(x => x.id === id);
+      if (!r) return;
+
+      const meritMap = computeStreamMerits(rows);
+      const m = meritMap.get(r.id) || { rank: "-", count: "-", tag: "" };
+      const keys = STREAM_SUBJECTS[r.stream] || [];
+      const labelMap = Object.fromEntries(ALL_SUBJECTS.map(s => [s.key, s.label]));
+      const { total, maxTotal, avg } = calcSummary(r.stream, r.scores || {});
+      const status = avg >= 50 ? "PASS" : "FAIL";
+      const issuedDate = new Date().toLocaleDateString("en-GB");
+
+      const subjectRows = keys.map((k, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(labelMap[k] || k)}</td>
+          <td style="text-align:right;font-weight:700;">${clampScore(r.scores?.[k])} / 100</td>
+        </tr>
+      `).join("");
+
+      const htmlDoc = `
+        <!DOCTYPE html>
+        <html lang="am">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Report Card - ${escapeHtml(r.name)}</title>
+          <style>
+            body { font-family: system-ui, "Noto Sans Ethiopic", sans-serif; padding: 24px; color: #0f172a; background: #f8fafc; }
+            .card { max-width: 720px; margin: auto; background: #fff; border: 2px solid #0f355e; border-radius: 14px; padding: 24px; }
+            .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #eab308; padding-bottom: 14px; margin-bottom: 16px; gap: 12px; }
+            .head h1 { font-size: 1.25rem; color: #0f355e; margin: 0; }
+            .rank-box { text-align: right; background: #eef2f7; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-weight: 800; color: #0f355e; }
+            .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; background: #f8fafc; padding: 14px; border-radius: 10px; margin-bottom: 16px; font-size: 0.9rem; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+            th, td { border: 1px solid #cbd5e1; padding: 7px 10px; font-size: 0.88rem; }
+            th { background: #0f355e; color: #fff; text-align: left; }
+            .summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: #eef2f7; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+            .sign-row { display: flex; justify-content: space-between; gap: 24px; margin-top: 28px; font-size: 0.85rem; color: #334155; }
+            .sign-line { flex: 1; border-top: 1px dashed #64748b; padding-top: 6px; text-align: center; }
+            .actions { text-align: center; margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+            button { background: #0f355e; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+            button.close-btn { background: #e2e8f0; color: #0f172a; }
+            @media print { .actions { display: none; } body { padding: 0; background: #fff; } .card { border: 1px solid #0f355e; } }
+          </style>
+        </head>
+        <body>
+          <div class="card">
+            <div class="head">
+              <div>
+                <h1>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት</h1>
+                <div style="font-size:0.86rem;color:#475569;">Selamber High School — Grade 11–12 Merit Report Card</div>
+              </div>
+              <div class="rank-box">${m.tag} #${m.rank} / ${m.count}</div>
+            </div>
+            <div class="meta">
+              <div><strong>ስም / Name:</strong> ${escapeHtml(r.name)}</div>
+              <div><strong>ID:</strong> ${escapeHtml(r.id)}</div>
+              <div><strong>ክፍል / Grade:</strong> ${escapeHtml(r.grade)}</div>
+              <div><strong>Stream:</strong> ${escapeHtml(r.stream)}</div>
+              <div><strong>የወላጅ ስልክ:</strong> ${escapeHtml(r.phone)}</div>
+              <div><strong>ሁኔታ / Status:</strong> ${status} (Issued: ${issuedDate})</div>
+            </div>
+            <table>
+              <thead><tr><th style="width:48px;">#</th><th>Subject</th><th style="text-align:right;">Score</th></tr></thead>
+              <tbody>${subjectRows}</tbody>
+            </table>
+            <div class="summary">
+              <span>Total: ${total.toFixed(1)} / ${maxTotal}</span>
+              <span>Average: ${avg.toFixed(1)}%</span>
+              <span>Stream Merit: ${m.tag} #${m.rank}</span>
+            </div>
+            <div class="sign-row">
+              <div class="sign-line">የርዕሰ መምህር ፊርማ / Principal Signature</div>
+              <div class="sign-line">ቀን / Date: ${issuedDate}</div>
+            </div>
+            <div class="actions">
+              <button onclick="window.print()">Print / Save as PDF</button>
+              <button class="close-btn" onclick="window.close()">Close</button>
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+
+      const win = window.open("", "_blank", "width=780,height=900");
+      if (win) {
+        win.document.write(htmlDoc);
+        win.document.close();
+        return;
+      }
+
+      const overlay = document.createElement("div");
+      overlay.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:9999;padding:16px;overflow:auto;";
+      const iframe = document.createElement("iframe");
+      iframe.style.cssText = "width:100%;max-width:780px;height:85vh;display:block;margin:auto;background:#fff;border:none;border-radius:14px;";
+      const closeBtn = document.createElement("button");
+      closeBtn.textContent = "ዝጋ / Close Preview";
+      closeBtn.className = "btn btn-accent";
+      closeBtn.style.cssText = "display:block;margin:10px auto 0;";
+      closeBtn.onclick = () => overlay.remove();
+      overlay.append(iframe, closeBtn);
+      document.body.appendChild(overlay);
+      iframe.srcdoc = htmlDoc;
     }
 
     function exportCSV() {
@@ -631,11 +854,11 @@
           total.toFixed(1), maxTotal, avg.toFixed(1), avg >= 50 ? "Pass" : "Fail"
         ].map(v => `"${String(v).replaceAll('"', '""')}"`).join(",");
       });
-      downloadFile("selamber_streams_merit.csv", [header.join(","), ...lines].join("\n"), "text/csv;charset=utf-8;");
+      downloadFile("selamber_11_12_streams_merit.csv", [header.join(","), ...lines].join("\n"), "text/csv;charset=utf-8;");
     }
 
     function exportJSON() {
-      downloadFile("selamber_streams_backup.json", JSON.stringify(loadDB(), null, 2), "application/json");
+      downloadFile("selamber_11_12_backup.json", JSON.stringify(loadDB(), null, 2), "application/json");
     }
 
     function importJSON(e) {
@@ -646,7 +869,8 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (!Array.isArray(parsed)) throw new Error();
-          saveDB(parsed.filter(r => r.stream === "Natural Science" || r.stream === "Social Science"));
+          const clean = parsed.filter(isValidRecord);
+          saveDB(clean);
           renderDB();
         } catch {
           alert("Invalid JSON backup file.");
@@ -673,113 +897,8 @@
     }
 
     initUI();
+    syncFromIDBToUI();
     if (sessionStorage.getItem("selamber_auth") === "1") showApp();
   </script>
 </body>
 </html>
-function printStudentCard(id) {
-  const rows = loadDB();
-  const r = rows.find(x => x.id === id);
-  if (!r) return;
-
-  const meritMap = computeStreamMerits(rows);
-  const m = meritMap.get(r.id) || { rank: "-", count: "-", tag: "" };
-  const keys = STREAM_SUBJECTS[r.stream] || [];
-  const labelMap = Object.fromEntries(ALL_SUBJECTS.map(s => [s.key, s.label]));
-  const { total, maxTotal, avg } = calcSummary(r.stream, r.scores || {});
-  const status = avg >= 50 ? "PASS" : "FAIL";
-  const issuedDate = new Date().toLocaleDateString("en-GB");
-
-  const subjectRows = keys.map((k, idx) => `
-    <tr>
-      <td>${idx + 1}</td>
-      <td>${escapeHtml(labelMap[k] || k)}</td>
-      <td style="text-align:right;font-weight:700;">${clampScore(r.scores?.[k])} / 100</td>
-    </tr>
-  `).join("");
-
-  const htmlDoc = `
-    <!DOCTYPE html>
-    <html lang="am">
-    <head>
-      <meta charset="UTF-8" />
-      <title>Report Card - ${escapeHtml(r.name)}</title>
-      <style>
-        body { font-family: system-ui, "Noto Sans Ethiopic", sans-serif; padding: 24px; color: #0f172a; background: #f8fafc; }
-        .card { max-width: 720px; margin: auto; background: #fff; border: 2px solid #0f355e; border-radius: 14px; padding: 24px; }
-        .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #eab308; padding-bottom: 14px; margin-bottom: 16px; gap: 12px; }
-        .head h1 { font-size: 1.25rem; color: #0f355e; margin: 0; }
-        .rank-box { text-align: right; background: #eef2f7; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-weight: 800; color: #0f355e; }
-        .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; background: #f8fafc; padding: 14px; border-radius: 10px; margin-bottom: 16px; font-size: 0.9rem; }
-        table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
-        th, td { border: 1px solid #cbd5e1; padding: 7px 10px; font-size: 0.88rem; }
-        th { background: #0f355e; color: #fff; text-align: left; }
-        .summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: #eef2f7; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
-        .sign-row { display: flex; justify-content: space-between; gap: 24px; margin-top: 28px; font-size: 0.85rem; color: #334155; }
-        .sign-line { flex: 1; border-top: 1px dashed #64748b; padding-top: 6px; text-align: center; }
-        .actions { text-align: center; margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-        button { background: #0f355e; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-        button.close-btn { background: #e2e8f0; color: #0f172a; }
-        @media print { .actions { display: none; } body { padding: 0; background: #fff; } .card { border: 1px solid #0f355e; } }
-      </style>
-    </head>
-    <body>
-      <div class="card">
-        <div class="head">
-          <div>
-            <h1>ሰላምበር ሁለተኛ ደረጃ ትምህርት ቤት</h1>
-            <div style="font-size:0.86rem;color:#475569;">Selamber High School — Grade 11–12 Merit Report Card</div>
-          </div>
-          <div class="rank-box">${m.tag} #${m.rank} / ${m.count}</div>
-        </div>
-        <div class="meta">
-          <div><strong>ስም / Name:</strong> ${escapeHtml(r.name)}</div>
-          <div><strong>ID:</strong> ${escapeHtml(r.id)}</div>
-          <div><strong>ክፍል / Grade:</strong> ${escapeHtml(r.grade)}</div>
-          <div><strong>Stream:</strong> ${escapeHtml(r.stream)}</div>
-          <div><strong>የወላጅ ስልክ:</strong> ${escapeHtml(r.phone)}</div>
-          <div><strong>ሁኔታ / Status:</strong> ${status} (Issued: ${issuedDate})</div>
-        </div>
-        <table>
-          <thead><tr><th style="width:48px;">#</th><th>Subject</th><th style="text-align:right;">Score</th></tr></thead>
-          <tbody>${subjectRows}</tbody>
-        </table>
-        <div class="summary">
-          <span>Total: ${total.toFixed(1)} / ${maxTotal}</span>
-          <span>Average: ${avg.toFixed(1)}%</span>
-          <span>Stream Merit: ${m.tag} #${m.rank}</span>
-        </div>
-        <div class="sign-row">
-          <div class="sign-line">የርዕሰ መምህር ፊርማ / Principal Signature</div>
-          <div class="sign-line">ቀን / Date: ${issuedDate}</div>
-        </div>
-        <div class="actions">
-          <button onclick="window.print()">Print / Save as PDF</button>
-          <button class="close-btn" onclick="window.close()">Close</button>
-        </div>
-      </div>
-    </body>
-    </html>
-  `;
-
-  const win = window.open("", "_blank", "width=780,height=900");
-  if (win) {
-    win.document.write(htmlDoc);
-    win.document.close();
-    return;
-  }
-
-  // Fallback if popup is blocked (mobile/browser)
-  const overlay = document.createElement("div");
-  overlay.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:9999;padding:16px;overflow:auto;";
-  const iframe = document.createElement("iframe");
-  iframe.style.cssText = "width:100%;max-width:780px;height:85vh;display:block;margin:auto;background:#fff;border:none;border-radius:14px;";
-  const closeBtn = document.createElement("button");
-  closeBtn.textContent = "ዝጋ / Close Preview";
-  closeBtn.className = "btn btn-accent";
-  closeBtn.style.cssText = "display:block;margin:10px auto 0;";
-  closeBtn.onclick = () => overlay.remove();
-  overlay.append(iframe, closeBtn);
-  document.body.appendChild(overlay);
-  iframe.srcdoc = htmlDoc;
-}
